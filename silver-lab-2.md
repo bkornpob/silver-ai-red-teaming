@@ -1,4 +1,4 @@
-<div class='page-image'>![](assets/silver-wizard.png)</div>
+<div class='page-image'>![](assets/silver-curly-pixel.png)</div>
 
 <div class='page-title'>title: Lab 2 — AI Agent Jailbreaking — Field Trip to Camelot
 label: Live Red-Teaming Methodology on HackMerlin (7 Floors, 7 Secrets)

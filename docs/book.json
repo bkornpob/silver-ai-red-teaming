@@ -47,7 +47,9 @@
       "file": "silver-lab-2.md",
       "title": "AI Agent Jailbreaking — Field Trip to Camelot",
       "page-link": "./docs/silver-lab-2.html",
-      "technical-link": "./_archmage-notes/02-LAB-hackmerlin-field-trip-to-camelot.md"
+      "technical-link": "./_archmage-notes/02-LAB-hackmerlin-field-trip-to-camelot.md",
+      "bg-image": "assets/silver-curly.png",
+      "bg-size": "cover"
     },
     {
       "page": 3,

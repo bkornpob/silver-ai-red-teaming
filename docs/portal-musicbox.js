@@ -63,6 +63,17 @@
   var volSlider = box && box.querySelector(".mb-vol");
   var trackNumEl = box && box.querySelector(".mb-track-num");
   var trackNameEl = box && box.querySelector(".mb-track-name");
+  var trackViewport = null;
+  if (trackNameEl && trackNameEl.parentNode) {
+    if (trackNameEl.parentNode.classList && trackNameEl.parentNode.classList.contains("mb-track-viewport")) {
+      trackViewport = trackNameEl.parentNode;
+    } else {
+      trackViewport = document.createElement("span");
+      trackViewport.className = "mb-track-viewport";
+      trackNameEl.parentNode.insertBefore(trackViewport, trackNameEl);
+      trackViewport.appendChild(trackNameEl);
+    }
+  }
   var drawer = document.getElementById("mbDrawer");
   var frame = document.getElementById("portalFrame");
   var pageNav = document.getElementById("pageNav");
@@ -131,6 +142,25 @@
     smoothVolumeTo(target);
   }
 
+  function updateTrackMarquee() {
+    if (!trackNameEl || !trackViewport) return;
+    trackNameEl.classList.remove("is-scrolling");
+    trackNameEl.style.removeProperty("--mb-shift");
+    trackNameEl.style.removeProperty("--mb-dur");
+    requestAnimationFrame(function () {
+      if (!trackNameEl || !trackViewport) return;
+      var overflow = trackNameEl.scrollWidth - trackViewport.clientWidth;
+      if (overflow > 4) {
+        var dur = Math.max(6, Math.min(22, Math.round((overflow / 26) * 2 + 3)));
+        trackNameEl.style.setProperty("--mb-shift", "-" + Math.ceil(overflow) + "px");
+        trackNameEl.style.setProperty("--mb-dur", dur + "s");
+        trackNameEl.classList.add("is-scrolling");
+      }
+    });
+  }
+
+  window.addEventListener("resize", updateTrackMarquee);
+
   function refreshTrackInfo() {
     if (!player || !playerReady) return;
     try {
@@ -145,8 +175,11 @@
         }
       }
       if (trackNameEl && data && data.title) {
-        trackNameEl.textContent = data.title;
-        trackNameEl.title = data.title + (data.video_id ? " [" + data.video_id + "]" : "");
+        if (trackNameEl.textContent !== data.title) {
+          trackNameEl.textContent = data.title;
+          trackNameEl.title = data.title + (data.video_id ? " [" + data.video_id + "]" : "");
+        }
+        updateTrackMarquee();
       }
     } catch (e) {}
   }
@@ -443,6 +476,7 @@
         document.body.setAttribute("data-page", "frontgate");
       } else {
         document.body.removeAttribute("data-page");
+        updateTrackMarquee();
       }
       if (msg.title) document.title = msg.title;
       var f = sanitizePage(msg.file);
