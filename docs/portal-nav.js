@@ -33,7 +33,12 @@
       sel.appendChild(o);
     });
     sel.addEventListener("change", function () {
-      if (sel.value) location.href = sel.value;
+      if (!sel.value) return;
+      if (typeof window.__mlcShellLoad === "function" && !/^https?:\/\//i.test(sel.value)) {
+        window.__mlcShellLoad(sel.value);
+      } else {
+        (window.top || window).location.href = sel.value;
+      }
     });
   }
 
@@ -69,7 +74,12 @@
     sel.appendChild(gPages);
 
     sel.addEventListener("change", function () {
-      if (sel.value) location.href = sel.value;
+      if (!sel.value) return;
+      if (typeof window.__mlcShellLoad === "function" && !/^https?:\/\//i.test(sel.value)) {
+        window.__mlcShellLoad(sel.value);
+      } else {
+        (window.top || window).location.href = sel.value;
+      }
     });
     markCurrent(sel, levels);
   }

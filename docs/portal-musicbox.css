@@ -1,0 +1,175 @@
+/* ============================================================================
+   portal-musicbox.css — Persistent Shell + Top-Nav Musicbox geometry
+   Theme-agnostic layout; adapts cleanly to OG / ZADDY / DAB / GDK + book themes.
+   ========================================================================== */
+
+/* Child page loaded inside persistent shell: hide duplicate nav cleanly */
+html.in-shell nav {
+  display: none !important;
+}
+
+/* Persistent shell root layout (index.html when musicbox.enabled = true) */
+body.portal-shell {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+body.portal-shell > nav {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 50;
+}
+
+#portalFrame {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: transparent;
+}
+
+/* Compact Musicbox control bar docked inside top <nav> */
+#musicbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(9, 13, 22, 0.72);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+  font-size: 0.8rem;
+  line-height: 1;
+  position: relative;
+  max-width: 100%;
+}
+
+#musicbox button {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.65);
+  color: #f8fafc;
+  border-radius: 6px;
+  padding: 0.22rem 0.42rem;
+  font-size: 0.82rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+#musicbox button:hover {
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.18);
+}
+
+#musicbox button:active {
+  transform: scale(0.95);
+}
+
+#musicbox .mb-btn-play.is-playing {
+  border-color: #10b981;
+  color: #34d399;
+}
+
+#musicbox .mb-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 210px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 0.2rem;
+}
+
+#musicbox .mb-track-num {
+  color: #22d3ee;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+#musicbox .mb-track-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #e2e8f0;
+}
+
+#musicbox .mb-duck-badge {
+  display: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  background: rgba(249, 115, 22, 0.22);
+  border: 1px solid #f97316;
+  color: #fdba74;
+  letter-spacing: 0.04em;
+}
+
+#musicbox.is-ducked .mb-duck-badge {
+  display: inline-block;
+}
+
+#musicbox .mb-vol-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+#musicbox .mb-vol {
+  width: 68px;
+  accent-color: #22d3ee;
+  cursor: pointer;
+}
+
+/* Collapsible YouTube mini-player drawer (kept rendered for YT IFrame ToS compliance;
+   collapsed state keeps a tiny non-zero opacity/off-corner dock rather than display:none) */
+#mbDrawer {
+  position: fixed;
+  top: 84px;
+  right: 16px;
+  width: 260px;
+  background: rgba(9, 13, 22, 0.94);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  z-index: 60;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#mbDrawer.is-collapsed {
+  opacity: 0.01;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.95);
+}
+
+#mbDrawer .mb-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+#mbPlayerHost {
+  width: 244px;
+  height: 138px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #050810;
+}
+
+@media (max-width: 780px) {
+  #musicbox .mb-track { max-width: 120px; }
+  #musicbox .mb-vol { width: 48px; }
+}

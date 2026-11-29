@@ -13,6 +13,16 @@
       "count": 16,
       "mantra": "TRUTH LOVE LIBERATION",
       "enter_label": "SEEKER enter rabbit-hole"
+    },
+    "musicbox": {
+      "enabled": true,
+      "provider": "youtube",
+      "playlist_id": "PLhvoGVRKQCAi_5ZJLVsm-CvqNnPTiMwBF",
+      "start_on_frontgate": true,
+      "loop": true,
+      "default_volume": 40,
+      "duck_volume": 10,
+      "label": "SILVER RADIO"
     }
   },
   "levels": [
