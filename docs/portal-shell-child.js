@@ -111,6 +111,10 @@
     reportPage();
     wireFrontgateTrigger();
     wireLectureDucking();
+    // Forward first click inside child page so post-reload resume fires immediately if needed
+    window.addEventListener("pointerdown", function () {
+      post({ type: "mlc-child-gesture" });
+    }, { once: true, capture: true });
   }
 
   if (document.readyState === "loading") {

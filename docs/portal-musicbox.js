@@ -1,11 +1,13 @@
 /* ============================================================================
-   portal-musicbox.js — Persistent Shell Router + YouTube Playlist Musicbox
+   portal-musicbox.js — Persistent Shell Router + YouTube Playlist Musicbox (v2)
    Features:
+     - Hidden on frontgate ritual; starts immediately when SEEKER clicks target icon
      - Zero-disruption playback across frontgate -> landing -> lab pages
-     - YouTube IFrame Player API playlist loop (play/pause, prev/next, vol/mute, track name)
-     - Starts on frontgate ritual click (100% browser autoplay-compliant)
+     - Capture-phase interception of #pageNav / #bookNav so top-nav NEVER escapes shell
+     - Reload resume: persists track index, playback second, and playing state in
+       sessionStorage so F5 resumes the same song & timestamp (with 1st-click fallback
+       if the browser blocks unmuted autoplay on reload)
      - Smooth volume ducking (not pause) while an embedded Lab lecture video plays
-     - Syncs theme, #pageNav selection, and URL hash (#silver-lab-1.html)
    ========================================================================== */
 (function () {
   "use strict";
@@ -18,6 +20,7 @@
 
   var STORAGE_VOL = "mlc-mb-volume";
   var STORAGE_MUTE = "mlc-mb-muted";
+  var STORAGE_STATE = "mlc-mb-state";
 
   var defaultVol = typeof cfg.default_volume === "number" ? cfg.default_volume : 40;
   var duckVol = typeof cfg.duck_volume === "number" ? cfg.duck_volume : 10;
@@ -27,15 +30,25 @@
 
   var userVol = defaultVol;
   var isMuted = false;
+  var savedState = null;
   try {
     var sv = localStorage.getItem(STORAGE_VOL);
     if (sv !== null && !isNaN(Number(sv))) userVol = Math.max(0, Math.min(100, Number(sv)));
     isMuted = localStorage.getItem(STORAGE_MUTE) === "1";
+    var rawSt = sessionStorage.getItem(STORAGE_STATE);
+    if (rawSt) {
+      var parsed = JSON.parse(rawSt);
+      // Only honor reload state saved within the last 15 minutes
+      if (parsed && parsed.ts && (Date.now() - parsed.ts) < 15 * 60 * 1000) {
+        savedState = parsed;
+      }
+    }
   } catch (e) {}
 
   var player = null;
   var playerReady = false;
   var pendingPlay = false;
+  var pendingResume = null;
   var isPlaying = false;
   var isDucked = false;
   var fadeTimer = null;
@@ -53,10 +66,30 @@
   var drawer = document.getElementById("mbDrawer");
   var frame = document.getElementById("portalFrame");
   var pageNav = document.getElementById("pageNav");
+  var bookNav = document.getElementById("bookNav");
   var themeSelect = document.getElementById("themeSelect");
 
   if (volSlider) volSlider.value = String(userVol);
   if (trackNameEl) trackNameEl.textContent = labelText;
+
+  function persistPlaybackState() {
+    if (!player || !playerReady) return;
+    try {
+      var idx = typeof player.getPlaylistIndex === "function" ? player.getPlaylistIndex() : 0;
+      var cur = typeof player.getCurrentTime === "function" ? player.getCurrentTime() : 0;
+      sessionStorage.setItem(STORAGE_STATE, JSON.stringify({
+        playing: isPlaying,
+        index: idx >= 0 ? idx : 0,
+        time: Math.max(0, Math.floor(cur)),
+        ts: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  setInterval(function () {
+    if (isPlaying) persistPlaybackState();
+  }, 1500);
+  window.addEventListener("beforeunload", persistPlaybackState);
 
   function setPlayUI(playing) {
     isPlaying = playing;
@@ -118,9 +151,52 @@
     } catch (e) {}
   }
 
+  function resumeAt(idx, sec) {
+    if (!player || !playerReady) return;
+    try {
+      if (isMuted) {
+        player.mute();
+      } else {
+        player.unMute();
+        player.setVolume(isDucked ? Math.min(userVol, duckVol) : userVol);
+      }
+      if (typeof idx === "number" && idx >= 0 && typeof player.playVideoAt === "function") {
+        player.playVideoAt(idx);
+      } else {
+        player.playVideo();
+      }
+      if (typeof sec === "number" && sec > 1) {
+        setTimeout(function () {
+          try { player.seekTo(sec, true); } catch (e) {}
+        }, 700);
+      }
+      setTimeout(refreshTrackInfo, 900);
+    } catch (e) {}
+  }
+
+  function armFirstGestureResume() {
+    if (!pendingResume) return;
+    var fire = function () {
+      if (!pendingResume) return;
+      var r = pendingResume;
+      pendingResume = null;
+      resumeAt(r.index, r.time);
+      window.removeEventListener("pointerdown", fire, true);
+      window.removeEventListener("keydown", fire, true);
+    };
+    window.addEventListener("pointerdown", fire, true);
+    window.addEventListener("keydown", fire, true);
+  }
+
   function startMusicbox() {
     if (!player || !playerReady) {
       pendingPlay = true;
+      return;
+    }
+    if (pendingResume) {
+      var r = pendingResume;
+      pendingResume = null;
+      resumeAt(r.index, r.time);
       return;
     }
     try {
@@ -142,6 +218,7 @@
     }
     if (isPlaying) {
       try { player.pauseVideo(); } catch (e) {}
+      persistPlaybackState();
     } else {
       startMusicbox();
     }
@@ -222,26 +299,40 @@
               else player.setVolume(userVol);
             } catch (e) {}
             refreshTrackInfo();
+
             if (pendingPlay) {
               pendingPlay = false;
               startMusicbox();
+            } else if (savedState && savedState.playing) {
+              // Attempt immediate seamless resume at saved track & timestamp after reload
+              var idx = savedState.index || 0;
+              var sec = savedState.time || 0;
+              resumeAt(idx, sec);
+              // If browser blocked unmuted autoplay after hard reload, resume on first user click
+              setTimeout(function () {
+                if (!isPlaying) {
+                  pendingResume = { index: idx, time: sec };
+                  armFirstGestureResume();
+                }
+              }, 1600);
             }
           },
           onStateChange: function (ev) {
             if (!window.YT) return;
             if (ev.data === window.YT.PlayerState.PLAYING) {
+              pendingResume = null;
               setPlayUI(true);
               refreshTrackInfo();
+              persistPlaybackState();
             } else if (ev.data === window.YT.PlayerState.PAUSED || ev.data === window.YT.PlayerState.ENDED) {
               setPlayUI(false);
+              persistPlaybackState();
             }
-            // Loop fallback if YT playlist reaches end without auto-wrapping
             if (ev.data === window.YT.PlayerState.ENDED && loopEnabled) {
               try { player.playVideoAt(0); } catch (e) {}
             }
           },
           onError: function () {
-            // Skip any unembeddable video cleanly to keep the playlist flowing
             if (player && playerReady) {
               try { player.nextVideo(); } catch (e) {}
             }
@@ -254,7 +345,7 @@
     document.head.appendChild(tag);
   }
 
-  // ---- Persistent Shell Routing & Child Iframe Bridge ----
+  // ---- Persistent Shell Routing & Cache-Proof Nav Interception ----
   function sanitizePage(raw) {
     if (!raw) return "";
     var clean = String(raw).replace(/^#/, "").replace(/^\.\//, "");
@@ -264,14 +355,39 @@
   }
 
   function loadInShell(pageFile, updateHash) {
-    if (!frame || !pageFile) return;
-    frame.src = pageFile;
+    var clean = sanitizePage(pageFile);
+    if (!frame || !clean) return;
+    frame.src = clean;
+    if (clean === "frontgate.html") {
+      document.body.setAttribute("data-page", "frontgate");
+    } else {
+      document.body.removeAttribute("data-page");
+    }
     if (updateHash !== false) {
       try {
-        var newHash = pageFile === "frontgate.html" ? "" : "#" + pageFile;
+        var newHash = clean === "frontgate.html" ? "" : "#" + clean;
         history.replaceState(null, "", newHash || location.pathname);
       } catch (e) {}
     }
+  }
+
+  // Capture-phase nav interception guarantees #pageNav & #bookNav NEVER escape the shell
+  // even if a browser serves a stale cached portal-nav.js!
+  if (pageNav) {
+    pageNav.addEventListener("change", function (ev) {
+      var val = pageNav.value;
+      if (!val || /^https?:\/\//i.test(val)) return;
+      ev.stopImmediatePropagation();
+      loadInShell(val);
+    }, true);
+  }
+  if (bookNav) {
+    bookNav.addEventListener("change", function (ev) {
+      var val = bookNav.value;
+      if (!val || /^https?:\/\//i.test(val)) return;
+      ev.stopImmediatePropagation();
+      loadInShell(val);
+    }, true);
   }
 
   // Initial route from #hash or ?p=
@@ -307,13 +423,21 @@
       return;
     }
 
+    if (msg.type === "mlc-child-gesture") {
+      if (pendingResume && !isPlaying) {
+        var r = pendingResume;
+        pendingResume = null;
+        resumeAt(r.index, r.time);
+      }
+      return;
+    }
+
     if (msg.type === "mlc-lecture-state") {
       applyDuck(!!msg.playing);
       return;
     }
 
     if (msg.type === "mlc-page") {
-      // Leaving a page with a playing lecture -> restore musicbox volume
       applyDuck(false);
       if (msg.isFrontgate) {
         document.body.setAttribute("data-page", "frontgate");
@@ -332,7 +456,6 @@
           });
         }
       }
-      // Sync current shell theme into newly loaded child
       if (themeSelect && frame && frame.contentWindow) {
         try {
           frame.contentWindow.postMessage({ type: "mlc-theme", theme: themeSelect.value }, "*");
@@ -341,6 +464,5 @@
     }
   });
 
-  // Expose shell helper for portal-nav.js
   window.__mlcShellLoad = loadInShell;
 })();

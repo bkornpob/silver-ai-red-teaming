@@ -8,6 +8,11 @@ html.in-shell nav {
   display: none !important;
 }
 
+/* Hide musicbox control bar on frontgate ritual (player stays alive in #mbDrawer) */
+body[data-page="frontgate"] #musicbox {
+  display: none !important;
+}
+
 /* Persistent shell root layout (index.html when musicbox.enabled = true) */
 body.portal-shell {
   margin: 0;
