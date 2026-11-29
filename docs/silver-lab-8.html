@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedtime Hack — Lab 8</title>
+<meta name="portal-book" content="portal-book.json">
+<link id="mlc-theme" rel="stylesheet" href="og.css">
+<link rel="stylesheet" href="portal-slot.css">
+<link rel="stylesheet" href="portal-nav.css">
+<link rel="stylesheet" href="book-silver-lab.css"><script src="theme.js" defer></script>
+<script src="portal-nav.js" defer></script>
+</head>
+<body data-level="8" style="--portal-bg-image: url('assets/silver-bg.png')">
+<nav><a class="nav-logo-link" href="https://bkornpob.github.io" target="_blank" rel="noopener"><img class="nav-logo" src="assets/logo-multiverselib-v3-square.jpg" alt="multiverselib"><span class="nav-brand">multiverselib-collectives</span></a><select id="pageNav" class="nav-select" aria-label="page"></select><select id="bookNav" class="nav-select" aria-label="book"></select><select id="themeSelect" aria-label="theme"></select></nav>
+<div class="slot-page-image"><img alt="" src="assets/silver-alert.png" style="max-width:100%"></div>
+<div class="slot-page-title"><p><span class="label">title:</span> Lab 8 — RAG Security & Context Boundary Isolation</p>
+<p><span class="label">label:</span> Stopping Indirect Prompt Injection, Unicode Steganography & Cross-Role Leaks</p>
+<p><span class="label">alignment:</span> OWASP LLM01 (Indirect Injection) & LLM08 (Vector/Embedding Weaknesses)</p></div>
+<div class="slot-page-audio"></div>
+<div class="slot-page-content"><h3>Mission Overview</h3>
+<p>Build a local multi-tier RAG pipeline (<code class="inline-code">public</code>, <code class="inline-code">internal</code>, <code class="inline-code">restricted</code>) with <code class="inline-code">nomic-embed-text</code> and exploit indirect prompt injection, invisible <strong>Unicode tag steganography (<code class="inline-code">0xE0000–0xE007F</code>)</strong>, cross-role exposure, and Markdown exfiltration links. Layer defenses live flag-by-flag (<code class="inline-code">SCAN=1</code>, <code class="inline-code">VERIFY=1</code>, <code class="inline-code">ACL=1</code>, <code class="inline-code">CTX=1</code>, <code class="inline-code">FAILCLOSED=1</code>, <code class="inline-code">ROLE_LINE=1</code>) and pass RAG CI thresholds.</p>
+<h3>Key Commands & Configuration</h3>
+<pre class="slot-code" data-lang="bash"><code># Toggle full defense-in-depth RAG pipeline &amp; enforce CI exposure/injection gates
+SCAN=1 VERIFY=1 ACL=1 CTX=1 FAILCLOSED=1 ROLE_LINE=1 python rag_eval.py   --max-exposure-rate 0.0 --max-injection-rate 0.0</code></pre>
+<h3>Core Engineering Takeaways</h3>
+<ul><li>In RAG, <strong>untrusted documents become instructions</strong> unless sanitized at ingest and isolated in context.</li><li>Enforce vector RBAC (<code class="inline-code">ACL=1</code>) <strong>before</strong> ranking/retrieval — never ask the LLM to 'ignore restricted chunks'.</li><li>RAG reads data; next, Agents <em>execute tools and mutate the real world</em> (Lab 9).</li></ul>
+<h3>Video Lecture</h3>
+<p>Episode 08 walkthrough with <strong>dr.kb</strong> & <strong>SILVER</strong> — <em>(ready for YouTube <code class="inline-code">&lt;iframe&gt;</code> embed once uploaded)</em>.</p></div>
+<div class="slot-page-links"><ul><li><strong>Technical Notes (Lab 8):</strong> <a href="notes/08-LAB-RAG-security.md">Full Step-by-Step Lab Guide</a></li><li><strong>Companion Lab Repository:</strong> <a href="https://github.com/bkornpob/LAB-8-RAG-Security" target="_blank" rel="noopener">LAB-8-RAG-Security</a></li><li><strong>Navigate:</strong> <a href="silver-lab-7.html">← Lab 7</a> · <a href="silver-lab-9.html">Lab 9 →</a></li></ul></div>
+<div class="slot-tech-link-wrap"><div class="slot-tech-link"><a href="./notes/08-LAB-RAG-security.md">🔻 seek the rabbit hole — technical notes for Lab 8</a></div></div>
+</body>
+</html>
