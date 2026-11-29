@@ -28,6 +28,12 @@
     var count = parseInt(game.dataset.count || "14", 10);
     var mantra = game.dataset.mantra || "truth · love · liberation";
     var enterHref = game.dataset.enterHref || "landing-page.html";
+    try {
+      var nextParam = new URLSearchParams(location.search).get("next") || "";
+      if (/^[A-Za-z0-9._-]+\.html$/.test(nextParam) && nextParam !== "index.html" && nextParam !== "frontgate.html") {
+        enterHref = nextParam;
+      }
+    } catch (e) {}
     var enterLabel = game.dataset.enterLabel || "enter the circle";
     var cover = game.dataset.cover || "";
 

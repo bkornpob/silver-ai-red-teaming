@@ -21,6 +21,7 @@
   var STORAGE_VOL = "mlc-mb-volume";
   var STORAGE_MUTE = "mlc-mb-muted";
   var STORAGE_STATE = "mlc-mb-state";
+  var STORAGE_GATE = "mlc-gate-passed";
 
   var defaultVol = typeof cfg.default_volume === "number" ? cfg.default_volume : 40;
   var duckVol = typeof cfg.duck_volume === "number" ? cfg.duck_volume : 10;
@@ -423,13 +424,22 @@
     }, true);
   }
 
-  // Initial route from #hash or ?p=
+  // Initial route from ?next=, #hash, or ?p= (external arrivals pass frontgate ritual first)
   if (frame) {
     var params = new URLSearchParams(location.search);
-    var initPage = sanitizePage(location.hash) || sanitizePage(params.get("p")) || "frontgate.html";
-    if (initPage !== "frontgate.html") {
+    var nextPage = sanitizePage(params.get("next"));
+    var directPage = sanitizePage(location.hash) || sanitizePage(params.get("p"));
+    var targetPage = nextPage || directPage || "frontgate.html";
+    var gatePassed = false;
+    try { gatePassed = sessionStorage.getItem(STORAGE_GATE) === "1"; } catch (e) {}
+
+    if (targetPage !== "frontgate.html" && !gatePassed) {
+      document.body.setAttribute("data-page", "frontgate");
+      frame.src = "frontgate.html?next=" + encodeURIComponent(targetPage);
+    } else if (targetPage !== "frontgate.html") {
       document.body.removeAttribute("data-page");
-      frame.src = initPage;
+      frame.src = targetPage;
+      try { history.replaceState(null, "", "#" + targetPage); } catch (e) {}
     }
   }
 
@@ -450,6 +460,7 @@
     if (!msg || typeof msg !== "object") return;
 
     if (msg.type === "mlc-musicbox-start") {
+      try { sessionStorage.setItem(STORAGE_GATE, "1"); } catch (e) {}
       if (cfg.start_on_frontgate !== false && !isPlaying) {
         startMusicbox();
       }

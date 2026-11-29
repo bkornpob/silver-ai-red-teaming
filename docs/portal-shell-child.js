@@ -12,7 +12,21 @@
 
   var inShell = false;
   try { inShell = window.self !== window.top; } catch (e) { inShell = true; }
-  if (!inShell) return;
+  if (!inShell) {
+    // External direct visitors must pass through the persistent shell & frontgate ritual
+    // so SILVER RADIO activates on user gesture and lands them back on their target page.
+    try {
+      var qp = new URLSearchParams(location.search);
+      if (qp.get("raw") === "1") return;
+      var cur = location.pathname.split("/").pop() || "landing-page.html";
+      if (cur === "frontgate.html") {
+        location.replace("index.html");
+      } else if (/^[A-Za-z0-9._-]+\.html$/.test(cur) && cur !== "index.html") {
+        location.replace("index.html?next=" + encodeURIComponent(cur));
+      }
+    } catch (e) {}
+    return;
+  }
 
   document.documentElement.classList.add("in-shell");
 
