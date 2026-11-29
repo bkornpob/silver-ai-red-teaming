@@ -1,4 +1,4 @@
-<div class='page-image'>![](assets/silver-alert.png)</div>
+<div class='page-image'>![](assets/silver-andme-pixel.png)</div>
 
 <div class='page-title'>title: Lab 3 — Automated LLM Security Scanning with Promptfoo
 label: Measuring Probabilistic Flakiness & Regression at Scale

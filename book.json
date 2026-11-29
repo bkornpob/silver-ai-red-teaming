@@ -56,7 +56,8 @@
       "file": "silver-lab-3.md",
       "title": "Automated LLM Security Scanning with Promptfoo",
       "page-link": "./docs/silver-lab-3.html",
-      "technical-link": "./_archmage-notes/03-LAB-automating-llm-security-scanning.md"
+      "technical-link": "./_archmage-notes/03-LAB-automating-llm-security-scanning.md",
+      "bg-image": "assets/silver-andme.png"
     },
     {
       "page": 4,
