@@ -53,7 +53,8 @@
   }
 
   // populate a <select> with optgroups: primary pages + technical notes
-  function populatePaged(sel, levels) {
+  function populatePaged(sel, levels, pageLabel) {
+    var lbl = pageLabel || "lvl";
     if (!sel || !levels) return;
     sel.innerHTML = "";
     var ph = document.createElement("option");
@@ -68,7 +69,7 @@
       if (!v) return;
       var o = document.createElement("option");
       o.value = v;
-      o.textContent = "lvl " + l.page + ": " + l.title;
+      o.textContent = lbl + " " + l.page + ": " + l.title;
       gPages.appendChild(o);
     });
     sel.appendChild(gPages);
@@ -94,7 +95,7 @@
   fetch(BOOK_META)
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      populatePaged(document.getElementById("pageNav"), data.levels || []);
+      populatePaged(document.getElementById("pageNav"), data.levels || [], data.book && data.book.page_label);
     })
     .catch(function (e) { console.warn("portal-nav: book meta load failed", e); });
 
