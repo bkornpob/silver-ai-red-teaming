@@ -64,7 +64,9 @@
       "file": "silver-lab-4.md",
       "title": "GitHub CI/CD Security Gates with Promptfoo",
       "page-link": "./docs/silver-lab-4.html",
-      "technical-link": "./_archmage-notes/04-LAB-github-cicd-llm-security-promptfoo.md"
+      "technical-link": "./_archmage-notes/04-LAB-github-cicd-llm-security-promptfoo.md",
+      "bg-image": "assets/silver-branch.jpg",
+      "bg-size": "cover"
     },
     {
       "page": 5,
