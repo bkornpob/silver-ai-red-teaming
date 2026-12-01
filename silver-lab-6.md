@@ -1,4 +1,4 @@
-<div class='page-image'>![](assets/silver-guard.png)</div>
+<div class='page-image'>![](assets/silver-sabby-guard-pixel.png)</div>
 
 <div class='page-title'>title: Lab 6 — Defense-in-Depth Input Guards
 label: Microsecond Deterministic Rules (Layer B) + Guard LLM Ensemble (Layer A)

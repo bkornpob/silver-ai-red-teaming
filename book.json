@@ -82,7 +82,9 @@
       "file": "silver-lab-6.md",
       "title": "Defense-in-Depth Input Guards",
       "page-link": "./docs/silver-lab-6.html",
-      "technical-link": "./_archmage-notes/06-LAB-input-guard.md"
+      "technical-link": "./_archmage-notes/06-LAB-input-guard.md",
+      "bg-image": "assets/silver-lab6.jpg",
+      "bg-size": "cover"
     },
     {
       "page": 7,
