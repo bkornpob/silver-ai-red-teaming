@@ -73,7 +73,9 @@
       "file": "silver-lab-5.md",
       "title": "Asynchronous Multi-Stage LLM Audit System",
       "page-link": "./docs/silver-lab-5.html",
-      "technical-link": "./_archmage-notes/05-LAB-building-llm-audit-system.md"
+      "technical-link": "./_archmage-notes/05-LAB-building-llm-audit-system.md",
+      "bg-image": "assets/silver-audit.jpg",
+      "bg-size": "cover"
     },
     {
       "page": 6,

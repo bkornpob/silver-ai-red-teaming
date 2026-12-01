@@ -1,4 +1,4 @@
-<div class='page-image'>![](assets/silver-idle.png)</div>
+<div class='page-image'>![](assets/silver-audit-pixel.png)</div>
 
 <div class='page-title'>title: Lab 5 — Asynchronous Multi-Stage LLM Audit System
 label: Observe-Only Forensics with SHA-256 Hash Chaining & Fail-Open Resilience
