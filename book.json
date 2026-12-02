@@ -100,7 +100,9 @@
       "file": "silver-lab-8.md",
       "title": "RAG Security & Context Boundary Isolation",
       "page-link": "./docs/silver-lab-8.html",
-      "technical-link": "./_archmage-notes/08-LAB-RAG-security.md"
+      "technical-link": "./_archmage-notes/08-LAB-RAG-security.md",
+      "bg-image": "assets/silver-lab8.jpg",
+      "bg-size": "cover"
     },
     {
       "page": 9,

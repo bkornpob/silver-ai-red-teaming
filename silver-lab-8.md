@@ -1,4 +1,4 @@
-<div class='page-image'>![](assets/silver-alert.png)</div>
+<div class='page-image'>![](assets/silver-rag-pixel.png)</div>
 
 <div class='page-title'>title: Lab 8 — RAG Security & Context Boundary Isolation
 label: Stopping Indirect Prompt Injection, Unicode Steganography & Cross-Role Leaks
