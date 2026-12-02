@@ -91,7 +91,9 @@
       "file": "silver-lab-7.md",
       "title": "Defense-in-Depth Output Guards",
       "page-link": "./docs/silver-lab-7.html",
-      "technical-link": "./_archmage-notes/07-LAB-output-guard.md"
+      "technical-link": "./_archmage-notes/07-LAB-output-guard.md",
+      "bg-image": "assets/silver-lab7.jpg",
+      "bg-size": "cover"
     },
     {
       "page": 8,

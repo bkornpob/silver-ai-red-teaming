@@ -1,4 +1,4 @@
-<div class='page-image'>![](assets/silver-guard.png)</div>
+<div class='page-image'>![](assets/silver-orangi-output-pixel.png)</div>
 
 <div class='page-title'>title: Lab 7 — Defense-in-Depth Output Guards
 label: Egress Rules + Constrained-JSON LLM-as-a-Judge & Shadow Layer Matrices
