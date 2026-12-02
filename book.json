@@ -109,7 +109,9 @@
       "file": "silver-lab-9.md",
       "title": "Agent Security — Containment, HITL & MCP Hardening",
       "page-link": "./docs/silver-lab-9.html",
-      "technical-link": "./_archmage-notes/09-LAB-agent-security.md"
+      "technical-link": "./_archmage-notes/09-LAB-agent-security.md",
+      "bg-image": "assets/silver-lab9.jpg",
+      "bg-size": "cover"
     }
   ]
 }

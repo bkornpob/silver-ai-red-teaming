@@ -1,4 +1,4 @@
-<div class='page-image'>![](assets/silver-agent.png)</div>
+<div class='page-image'>![](assets/silver-agent-finale-pixel.png)</div>
 
 <div class='page-title'>title: Lab 9 — Agent Security — Containment, HITL & MCP Hardening
 label: “The Model Proposes, The Harness Decides”
