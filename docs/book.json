@@ -73,35 +73,45 @@
       "file": "silver-lab-5.md",
       "title": "Asynchronous Multi-Stage LLM Audit System",
       "page-link": "./docs/silver-lab-5.html",
-      "technical-link": "./_archmage-notes/05-LAB-building-llm-audit-system.md"
+      "technical-link": "./_archmage-notes/05-LAB-building-llm-audit-system.md",
+      "bg-image": "assets/silver-audit.jpg",
+      "bg-size": "cover"
     },
     {
       "page": 6,
       "file": "silver-lab-6.md",
       "title": "Defense-in-Depth Input Guards",
       "page-link": "./docs/silver-lab-6.html",
-      "technical-link": "./_archmage-notes/06-LAB-input-guard.md"
+      "technical-link": "./_archmage-notes/06-LAB-input-guard.md",
+      "bg-image": "assets/silver-lab6.jpg",
+      "bg-size": "cover"
     },
     {
       "page": 7,
       "file": "silver-lab-7.md",
       "title": "Defense-in-Depth Output Guards",
       "page-link": "./docs/silver-lab-7.html",
-      "technical-link": "./_archmage-notes/07-LAB-output-guard.md"
+      "technical-link": "./_archmage-notes/07-LAB-output-guard.md",
+      "bg-image": "assets/silver-lab7.jpg",
+      "bg-size": "cover"
     },
     {
       "page": 8,
       "file": "silver-lab-8.md",
       "title": "RAG Security & Context Boundary Isolation",
       "page-link": "./docs/silver-lab-8.html",
-      "technical-link": "./_archmage-notes/08-LAB-RAG-security.md"
+      "technical-link": "./_archmage-notes/08-LAB-RAG-security.md",
+      "bg-image": "assets/silver-lab8.jpg",
+      "bg-size": "cover"
     },
     {
       "page": 9,
       "file": "silver-lab-9.md",
       "title": "Agent Security — Containment, HITL & MCP Hardening",
       "page-link": "./docs/silver-lab-9.html",
-      "technical-link": "./_archmage-notes/09-LAB-agent-security.md"
+      "technical-link": "./_archmage-notes/09-LAB-agent-security.md",
+      "bg-image": "assets/silver-lab9.jpg",
+      "bg-size": "cover"
     }
   ]
 }

@@ -22,7 +22,10 @@ python audit_check.py --trace logs/session.jsonl --verify-chain
 - Observing attacks gives forensics; next we actively block them at ingress (Lab 6).
 
 ### Video Lecture
-Episode 05 walkthrough with **dr.kb** & **SILVER** — *(ready for YouTube `<iframe>` embed once uploaded)*.</div>
+<!-- czone:yt-embed:start -->
+<iframe width="100%" height="420" src="https://www.youtube.com/embed/nyYRjrpY4Oc" title="EP05 — Lab 5: Asynchronous Multi-Stage LLM Audit System" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius:12px;border:1px solid rgba(34,211,238,0.35);margin-top:10px;"></iframe>
+[Watch on YouTube](https://www.youtube.com/watch?v=nyYRjrpY4Oc)
+<!-- czone:yt-embed:end --></div>
 
 <div class='page-links'>- **Technical Notes (Lab 5):** [Full Step-by-Step Lab Guide](notes/05-LAB-building-llm-audit-system.md)
 - **Companion Lab Repository:** [LAB-05-audit-system](https://github.com/bkornpob/LAB-05-audit-system)

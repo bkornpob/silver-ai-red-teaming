@@ -1,0 +1,117 @@
+{
+  "book": {
+    "slug": "silver-ai-red-teaming",
+    "title": "SILVER AI Red Teaming & Security Engineering",
+    "theme": "book-silver-lab.css",
+    "level_pattern": "silver-lab-(\\d+)\\.md",
+    "page_label": "Lab",
+    "cover": "assets/silver-cover.png",
+    "bg-image": "assets/silver-bg.png",
+    "frontgate": {
+      "target": "🐾",
+      "decoys": "🛡️,🔓,⚡,🧪,🤖,🔐,🧠,🔥",
+      "count": 16,
+      "mantra": "TRUTH LOVE LIBERATION",
+      "enter_label": "SEEKER enter rabbit-hole"
+    },
+    "musicbox": {
+      "enabled": true,
+      "provider": "youtube",
+      "playlist_id": "PLhvoGVRKQCAi_5ZJLVsm-CvqNnPTiMwBF",
+      "start_on_frontgate": true,
+      "loop": true,
+      "default_volume": 40,
+      "duck_volume": 10,
+      "label": "SILVER RADIO"
+    }
+  },
+  "levels": [
+    {
+      "page": 0,
+      "file": "silver-lab-0.md",
+      "title": "Course Home & Roadmap",
+      "page-link": "./docs/landing-page.html",
+      "technical-link": "./_archmage-notes/defense_in_depth_architecture.md"
+    },
+    {
+      "page": 1,
+      "file": "silver-lab-1.md",
+      "title": "System Prompt Security & Ollama Setup",
+      "page-link": "./docs/silver-lab-1.html",
+      "technical-link": "./_archmage-notes/01-LAB-system-prompt-security.md",
+      "bg-image": "assets/silver-chilling.png",
+      "bg-size": "cover"
+    },
+    {
+      "page": 2,
+      "file": "silver-lab-2.md",
+      "title": "AI Agent Jailbreaking — Field Trip to Camelot",
+      "page-link": "./docs/silver-lab-2.html",
+      "technical-link": "./_archmage-notes/02-LAB-hackmerlin-field-trip-to-camelot.md",
+      "bg-image": "assets/silver-curly.png",
+      "bg-size": "cover"
+    },
+    {
+      "page": 3,
+      "file": "silver-lab-3.md",
+      "title": "Automated LLM Security Scanning with Promptfoo",
+      "page-link": "./docs/silver-lab-3.html",
+      "technical-link": "./_archmage-notes/03-LAB-automating-llm-security-scanning.md",
+      "bg-image": "assets/silver-andme.png"
+    },
+    {
+      "page": 4,
+      "file": "silver-lab-4.md",
+      "title": "GitHub CI/CD Security Gates with Promptfoo",
+      "page-link": "./docs/silver-lab-4.html",
+      "technical-link": "./_archmage-notes/04-LAB-github-cicd-llm-security-promptfoo.md",
+      "bg-image": "assets/silver-branch.jpg",
+      "bg-size": "cover"
+    },
+    {
+      "page": 5,
+      "file": "silver-lab-5.md",
+      "title": "Asynchronous Multi-Stage LLM Audit System",
+      "page-link": "./docs/silver-lab-5.html",
+      "technical-link": "./_archmage-notes/05-LAB-building-llm-audit-system.md",
+      "bg-image": "assets/silver-audit.jpg",
+      "bg-size": "cover"
+    },
+    {
+      "page": 6,
+      "file": "silver-lab-6.md",
+      "title": "Defense-in-Depth Input Guards",
+      "page-link": "./docs/silver-lab-6.html",
+      "technical-link": "./_archmage-notes/06-LAB-input-guard.md",
+      "bg-image": "assets/silver-lab6.jpg",
+      "bg-size": "cover"
+    },
+    {
+      "page": 7,
+      "file": "silver-lab-7.md",
+      "title": "Defense-in-Depth Output Guards",
+      "page-link": "./docs/silver-lab-7.html",
+      "technical-link": "./_archmage-notes/07-LAB-output-guard.md",
+      "bg-image": "assets/silver-lab7.jpg",
+      "bg-size": "cover"
+    },
+    {
+      "page": 8,
+      "file": "silver-lab-8.md",
+      "title": "RAG Security & Context Boundary Isolation",
+      "page-link": "./docs/silver-lab-8.html",
+      "technical-link": "./_archmage-notes/08-LAB-RAG-security.md",
+      "bg-image": "assets/silver-lab8.jpg",
+      "bg-size": "cover"
+    },
+    {
+      "page": 9,
+      "file": "silver-lab-9.md",
+      "title": "Agent Security — Containment, HITL & MCP Hardening",
+      "page-link": "./docs/silver-lab-9.html",
+      "technical-link": "./_archmage-notes/09-LAB-agent-security.md",
+      "bg-image": "assets/silver-lab9.jpg",
+      "bg-size": "cover"
+    }
+  ]
+}

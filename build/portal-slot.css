@@ -1,0 +1,204 @@
+/* ============================================================================
+   portal-slot.css — shared slot-element styling for MLC portals
+   Loaded AFTER the theme (og/zaddy/dab/gdk) so tables/labels/markdown
+   elements render consistently regardless of theme. Theme sets the palette
+   via CSS vars (--bg/--ink/--accent/--border); this file uses them.
+   ============================================================================ */
+
+.slot-book-cover-image img,
+.slot-page-image img {
+  display: block;
+  max-width: 320px;
+  margin: 1.2rem auto;
+  border-radius: 12px;
+  border: 1px solid var(--border, #333);
+  box-shadow: 0 0 22px rgba(255, 90, 140, 0.18);
+}
+
+/* ===== book title / metadata block ===== */
+.slot-book-title {
+  text-align: left;
+}
+.slot-book-title .label,
+.label {
+  display: inline-block;
+  min-width: 5.5em;
+  font-weight: 600;
+  color: var(--accent, #ff5a8c);
+  letter-spacing: 0.03em;
+  font-style: normal;
+}
+.slot-book-title p {
+  margin: 0.35rem 0;
+  line-height: 1.55;
+  font-family: var(--font-body, "Inter", "Segoe UI", system-ui, sans-serif);
+  font-size: 0.98rem;
+}
+.slot-book-title ul {
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+}
+.slot-book-title li {
+  margin: 0.2rem 0;
+  line-height: 1.5;
+  font-family: var(--font-body, "Inter", "Segoe UI", system-ui, sans-serif);
+  font-size: 0.95rem;
+}
+
+/* ===== body text: page content + intro ===== */
+.slot-page-content p,
+.slot-book-intro p {
+  margin: 0.5rem 0;
+  line-height: 1.65;
+  font-family: var(--font-body, "Inter", "Segoe UI", system-ui, sans-serif);
+  font-size: 0.98rem;
+}
+.slot-page-content ul,
+.slot-book-intro ul {
+  margin: 0.6rem 0;
+  padding-left: 1.4rem;
+}
+.slot-page-content li,
+.slot-book-intro li {
+  margin: 0.25rem 0;
+  line-height: 1.6;
+  font-family: var(--font-body, "Inter", "Segoe UI", system-ui, sans-serif);
+  font-size: 0.96rem;
+}
+
+/* TOC / any markdown table -> styled */
+.slot-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.92rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border, #333);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.slot-table col:nth-child(1) { width: 30%; }  /* page + summary */
+.slot-table col:nth-child(2) { width: 42%; }  /* concepts */
+.slot-table col:nth-child(3) { width: 28%; }  /* audio */
+
+.slot-table th,
+.slot-table td {
+  border: 1px solid var(--border, #333);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.slot-table th {
+  background: rgba(255, 90, 140, 0.10);
+  color: var(--accent, #ff5a8c);
+  font-weight: 600;
+}
+
+.slot-table tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* page column: clearly navigable links */
+.slot-table td:first-child a {
+  color: var(--accent, #ff5a8c);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.slot-table td:first-child a:hover {
+  filter: brightness(1.2);
+}
+
+/* audio controls inside TOC cells: fill the cell width */
+.slot-table audio {
+  width: 100%;
+  margin: 2px 0;
+}
+
+/* media block: multiple embeds/iframes stacked, constrained */
+.slot-book-media-ads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1rem 0;
+}
+.slot-book-media-ads > * {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+  background: #000;
+}
+.slot-book-media-ads iframe {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+}
+
+.slot-page-links a,
+.slot-book-intro a {
+  color: var(--accent, #ff5a8c);
+  text-decoration: none;
+}
+
+.slot-page-links a:hover,
+.slot-book-intro a:hover {
+  text-decoration: underline;
+}
+
+/* footer "rabbit hole" technical-notes link (per page, not in nav) */
+.slot-tech-link-wrap {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 90, 140, 0.25);
+  text-align: center;
+}
+.slot-tech-link a {
+  display: inline-block;
+  color: var(--accent, #ff5a8c);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent, #ff5a8c);
+  border-radius: 8px;
+}
+.slot-tech-link a:hover {
+  background: var(--accent, #ff5a8c);
+  color: #140a24;
+  text-decoration: none;
+}
+
+/* Fenced code blocks & inline code (added for technical lab portals) */
+.slot-code {
+  background: rgba(5, 8, 16, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 10px;
+  padding: 14px 18px;
+  overflow-x: auto;
+  margin: 14px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+.slot-code code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+code.inline-code {
+  background: rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}

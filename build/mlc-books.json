@@ -1,0 +1,14 @@
+{
+  "books": [
+    {
+      "title": "SILVER AI Red Teaming & Security Engineering",
+      "brief": "9 hands-on labs building a local LLM & Agent defense-in-depth stack (Ollama, Promptfoo, CI/CD, Audit, Guards, RAG, Agent/MCP).",
+      "url": "landing-page.html"
+    },
+    {
+      "title": "Cherry-Picking the Wizard (HackMerlin)",
+      "brief": "7 floors, 7 secrets — bedtime red-teaming field trip to Camelot.",
+      "url": "https://bkornpob.github.io/hackmerlin-cherry-picking/"
+    }
+  ]
+}

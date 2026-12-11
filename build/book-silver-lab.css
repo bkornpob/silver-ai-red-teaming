@@ -1,0 +1,250 @@
+/* book-silver-lab.css — SILVER Lab visual polish layered on top of MLC theme switcher */
+
+/* Subtle monochrome translucent per-page SILVER background layered above rotating body::before aura */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--portal-bg-image, url("assets/silver-bg.png"));
+  background-repeat: no-repeat;
+  background-position: var(--portal-bg-pos, center 52%);
+  background-size: var(--portal-bg-size, min(62vh, 480px) auto);
+  filter: grayscale(85%) contrast(1.06) brightness(0.92);
+  opacity: 0.16;
+  -webkit-mask-image: radial-gradient(ellipse 46% 52% at 50% 52%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0.35) 52%, rgba(0, 0, 0, 0) 74%);
+  mask-image: radial-gradient(ellipse 46% 52% at 50% 52%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0.35) 52%, rgba(0, 0, 0, 0) 74%);
+}
+
+/* Wider soft fade when a page uses full-bleed landscape cover backgrounds */
+body[style*="--portal-bg-size: cover"]::after {
+  -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0.45) 66%, rgba(0, 0, 0, 0) 94%);
+  mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0.45) 66%, rgba(0, 0, 0, 0) 94%);
+}
+
+body[data-page="frontgate"] #gate-game {
+  max-width: 980px;
+}
+
+body[data-page="frontgate"] #gate-game .gate-cover {
+  width: 94% !important;
+  max-width: 900px !important;
+  max-height: none !important;
+  height: auto !important;
+  border: 2px solid rgba(34, 211, 238, 0.65);
+  box-shadow: 0 14px 38px rgba(34, 211, 238, 0.25);
+}
+
+.slot-book-cover-image img {
+  width: 100%;
+  max-width: 920px;
+  border-radius: 14px;
+  border: 2px solid rgba(34, 211, 238, 0.55);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  display: block;
+  margin: 0 auto;
+}
+
+.slot-page-image {
+  text-align: center;
+  margin: 18px auto 10px;
+}
+
+.slot-page-image img {
+  width: auto;
+  max-width: min(92vw, 420px);
+  max-height: 250px;
+  height: auto;
+  image-rendering: pixelated;
+  border-radius: 14px;
+  border: 2px solid rgba(34, 211, 238, 0.7);
+  background: #0d1520;
+  padding: 6px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(34, 211, 238, 0.2);
+}
+
+/* ---- Clean Editorial Hero Title Block (.slot-page-title) ---- */
+.slot-page-title {
+  max-width: 820px !important;
+  margin: 1rem auto 1.6rem !important;
+  padding: 1.15rem 1.5rem 1.3rem !important;
+  text-align: center;
+  font-size: 1rem !important;
+  line-height: 1.45 !important;
+  background: rgba(9, 13, 22, 0.58);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-top: 3px solid #f97316;
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+  text-shadow: none !important;
+}
+
+.slot-page-title p {
+  margin: 0;
+}
+
+/* Hide raw "title:" & "label:" prefixes so typography speaks cleanly */
+.slot-page-title p:first-child .label,
+.slot-page-title p:nth-child(2) .label {
+  display: none;
+}
+
+/* Line 1: Bold primary lab headline */
+.slot-page-title p:first-child {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #f8fafc;
+}
+
+/* Line 2: Clean subtitle */
+.slot-page-title p:nth-child(2) {
+  margin-top: 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  opacity: 0.92;
+}
+
+/* Line 3: Compact monospace OWASP/standards pill badge */
+.slot-page-title p:nth-child(3) {
+  display: inline-block;
+  margin-top: 0.85rem;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: #67e8f9;
+}
+
+.slot-page-title p:nth-child(3) .label {
+  color: #f97316;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+
+/* Clean landing-page title block (.slot-book-title) */
+.slot-book-title {
+  max-width: 820px !important;
+  margin: 1.2rem auto !important;
+  padding: 1rem 1.4rem !important;
+  text-align: center;
+  font-style: normal !important;
+  font-size: 1rem !important;
+  background: rgba(9, 13, 22, 0.58) !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-top: 3px solid #22d3ee;
+  border-radius: 14px;
+}
+
+.slot-book-title p {
+  margin: 0.28rem 0;
+}
+
+.slot-book-title p:first-child .label {
+  display: none;
+}
+
+.slot-book-title p:first-child {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 0.45rem;
+}
+
+.slot-book-title .label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #f97316;
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.slot-code {
+  border-left: 4px solid #f97316;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.slot-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+.slot-table th,
+.slot-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  text-align: left;
+}
+
+.slot-tech-link {
+  margin-top: 28px;
+  padding: 14px 18px;
+  border: 1px dashed rgba(249, 115, 22, 0.65);
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 700;
+}
+
+iframe {
+  width: 100%;
+  max-width: 820px;
+  aspect-ratio: 16 / 9;
+  border: 2px solid rgba(34, 211, 238, 0.45);
+  border-radius: 12px;
+  display: block;
+  margin: 18px auto;
+}
+
+/* Crisp readable links & structured card for .slot-page-links */
+.slot-page-content a,
+.slot-page-links a {
+  color: #38bdf8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.slot-page-content a:visited,
+.slot-page-links a:visited {
+  color: #7dd3fc;
+}
+
+.slot-page-content a:hover,
+.slot-page-links a:hover {
+  color: #f97316;
+}
+
+.slot-page-links {
+  max-width: 820px;
+  margin: 22px auto 12px;
+  padding: 16px 24px;
+  background: rgba(9, 13, 22, 0.56);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-left: 3px solid #22d3ee;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+}
+
+.slot-page-links ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.slot-page-links li {
+  margin: 8px 0;
+  line-height: 1.5;
+}

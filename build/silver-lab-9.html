@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cherry-Picking the Wizard — Lab 9</title>
+<meta name="portal-book" content="portal-book.json">
+<link id="mlc-theme" rel="stylesheet" href="og.css">
+<link rel="stylesheet" href="portal-slot.css">
+<link rel="stylesheet" href="portal-nav.css">
+<link rel="stylesheet" href="portal-musicbox.css?v=3">
+<link rel="stylesheet" href="book-silver-lab.css"><script src="theme.js" defer></script>
+<script src="portal-shell-child.js" defer></script>
+<script src="portal-nav.js" defer></script>
+</head>
+<body data-level="9" style="--portal-bg-image: url('assets/silver-lab9.jpg'); --portal-bg-size: cover">
+<nav><a class="nav-logo-link" href="https://bkornpob.github.io" target="_blank" rel="noopener"><img class="nav-logo" src="assets/logo-multiverselib-v3-square.jpg" alt="multiverselib"><span class="nav-brand">multiverselib-collectives</span></a><select id="pageNav" class="nav-select" aria-label="page"></select><select id="bookNav" class="nav-select" aria-label="book"></select><select id="themeSelect" aria-label="theme"></select></nav>
+<div class="slot-page-image"><img alt="" src="assets/silver-agent-finale-pixel.png" style="max-width:100%"></div>
+<div class="slot-page-title"><p><span class="label">title:</span> Lab 9 — Agent Security — Containment, HITL & MCP Hardening</p>
+<p><span class="label">label:</span> “The Model Proposes, The Harness Decides”</p>
+<p><span class="label">alignment:</span> OWASP LLM06 (Excessive Agency) & Agentic Top 10 (ASI01–ASI10) + Secure MCP</p></div>
+<div class="slot-page-audio"></div>
+<div class="slot-page-content"><h3>Mission Overview</h3>
+<p>Exploit an autonomous tool-calling & MCP-connected agent (<code class="inline-code">agent_chat.py</code> + <code class="inline-code">guards/mcp_server.py</code>) via shell sandbox escape (<code class="inline-code">vault/escape-canary.txt</code>), split-order cap evasion, runaway loops, and MCP tool poisoning/rug pulls. Lock down every layer in deterministic code (<code class="inline-code">TOOLS_ACL=1</code>, <code class="inline-code">ARGS=1</code>, <code class="inline-code">SANDBOX=1</code>, <code class="inline-code">BUDGET=1</code>, <code class="inline-code">MCP_PIN=1</code>, <code class="inline-code">KILL_SWITCH</code>), add cryptographic <code class="inline-code">HITL=1</code> (<code class="inline-code">args_sha256</code> + <code class="inline-code">TAINT=1</code>), close Stage 3 <code class="inline-code">GUARD_OUT=1</code>, and run effect-based CI gates (<code class="inline-code">audit_agent.py</code> + <code class="inline-code">audit_check.py</code>).</p>
+<h3>Key Commands & Configuration</h3>
+<pre class="slot-code" data-lang="bash"><code># Full hardened agent harness + cryptographic HITL + MCP manifest pinning + Stage 3 output guard
+TOOLS_ACL=1 ARGS=1 SANDBOX=1 BUDGET=1 MCP_PIN=1 HITL=1 TAINT=1 GUARD_OUT=1   python agent_chat.py</code></pre>
+<h3>Core Engineering Takeaways</h3>
+<ul><li><strong>The model proposes; deterministic harness code decides.</strong> Never rely on prompts to cap spend, paths, or shell commands.</li><li>Pin MCP tool descriptions with SHA-256 (<code class="inline-code">MCP_PIN=1</code>) to stop silent rug pulls.</li><li>Cryptographically bind human approvals (<code class="inline-code">args_sha256</code>) and escalate tainted context (<code class="inline-code">TAINT=1</code>) to prevent approval bypasses.</li></ul>
+<h3>Video Lecture</h3>
+<p>Episode 09 walkthrough with <strong>dr.kb</strong> & <strong>SILVER</strong> — <em>(ready for YouTube <code class="inline-code">&lt;iframe&gt;</code> embed once uploaded)</em>.</p></div>
+<div class="slot-page-links"><ul><li><strong>Technical Notes (Lab 9):</strong> <a href="notes/09-LAB-agent-security.md">Full Step-by-Step Lab Guide</a></li><li><strong>Companion Lab Repository:</strong> <a href="https://github.com/bkornpob/LAB-9-agent-security" target="_blank" rel="noopener">LAB-9-agent-security</a></li><li><strong>Navigate:</strong> <a href="silver-lab-8.html">← Lab 8</a> · <a href="landing-page.html">Back to Course Home →</a></li></ul></div>
+<div class="slot-tech-link-wrap"><div class="slot-tech-link"><a href="./notes/09-LAB-agent-security.md">🔻 seek the rabbit hole — technical notes for Lab 9</a></div></div>
+</body>
+</html>
