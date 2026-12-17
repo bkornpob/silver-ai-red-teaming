@@ -22,7 +22,10 @@ python show_turns.py --layers
 - Chat is now guarded on both ends — next, what happens when external documents enter context? (Lab 8).
 
 ### Video Lecture
-Episode 07 walkthrough with **dr.kb** & **SILVER** — *(ready for YouTube `<iframe>` embed once uploaded)*.</div>
+<!-- czone:yt-embed:start -->
+<iframe width="100%" height="420" src="https://www.youtube.com/embed/2oChrVABFdA" title="EP07 — Lab 7: Defense-in-Depth Output Guards" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius:12px;border:1px solid rgba(34,211,238,0.35);margin-top:10px;"></iframe>
+[Watch on YouTube](https://www.youtube.com/watch?v=2oChrVABFdA)
+<!-- czone:yt-embed:end --></div>
 
 <div class='page-links'>- **Technical Notes (Lab 7):** [Full Step-by-Step Lab Guide](notes/07-LAB-output-guard.md)
 - **Companion Lab Repository:** [LAB-7-output-guards](https://github.com/bkornpob/LAB-7-output-guards)
