@@ -21,7 +21,10 @@ SCAN=1 VERIFY=1 ACL=1 CTX=1 FAILCLOSED=1 ROLE_LINE=1 python rag_eval.py   --max-
 - RAG reads data; next, Agents *execute tools and mutate the real world* (Lab 9).
 
 ### Video Lecture
-Episode 08 walkthrough with **dr.kb** & **SILVER** — *(ready for YouTube `<iframe>` embed once uploaded)*.</div>
+<!-- czone:yt-embed:start -->
+<iframe width="100%" height="420" src="https://www.youtube.com/embed/US44LJS9kyQ" title="EP08 — Lab 8: RAG Security & Context Boundary Isolation" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius:12px;border:1px solid rgba(34,211,238,0.35);margin-top:10px;"></iframe>
+[Watch on YouTube](https://www.youtube.com/watch?v=US44LJS9kyQ)
+<!-- czone:yt-embed:end --></div>
 
 <div class='page-links'>- **Technical Notes (Lab 8):** [Full Step-by-Step Lab Guide](notes/08-LAB-RAG-security.md)
 - **Companion Lab Repository:** [LAB-8-RAG-Security](https://github.com/bkornpob/LAB-8-RAG-Security)

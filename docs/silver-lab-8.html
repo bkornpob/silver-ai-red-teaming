@@ -28,7 +28,10 @@ SCAN=1 VERIFY=1 ACL=1 CTX=1 FAILCLOSED=1 ROLE_LINE=1 python rag_eval.py   --max-
 <h3>Core Engineering Takeaways</h3>
 <ul><li>In RAG, <strong>untrusted documents become instructions</strong> unless sanitized at ingest and isolated in context.</li><li>Enforce vector RBAC (<code class="inline-code">ACL=1</code>) <strong>before</strong> ranking/retrieval — never ask the LLM to 'ignore restricted chunks'.</li><li>RAG reads data; next, Agents <em>execute tools and mutate the real world</em> (Lab 9).</li></ul>
 <h3>Video Lecture</h3>
-<p>Episode 08 walkthrough with <strong>dr.kb</strong> & <strong>SILVER</strong> — <em>(ready for YouTube <code class="inline-code">&lt;iframe&gt;</code> embed once uploaded)</em>.</p></div>
+<p><!-- czone:yt-embed:start --></p>
+<iframe width="100%" height="420" src="https://www.youtube.com/embed/US44LJS9kyQ" title="EP08 — Lab 8: RAG Security & Context Boundary Isolation" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius:12px;border:1px solid rgba(34,211,238,0.35);margin-top:10px;"></iframe>
+<p><a href="https://www.youtube.com/watch?v=US44LJS9kyQ" target="_blank" rel="noopener">Watch on YouTube</a></p>
+<p><!-- czone:yt-embed:end --></p></div>
 <div class="slot-page-links"><ul><li><strong>Technical Notes (Lab 8):</strong> <a href="notes/08-LAB-RAG-security.md">Full Step-by-Step Lab Guide</a></li><li><strong>Companion Lab Repository:</strong> <a href="https://github.com/bkornpob/LAB-8-RAG-Security" target="_blank" rel="noopener">LAB-8-RAG-Security</a></li><li><strong>Navigate:</strong> <a href="silver-lab-7.html">← Lab 7</a> · <a href="silver-lab-9.html">Lab 9 →</a></li></ul></div>
 <div class="slot-tech-link-wrap"><div class="slot-tech-link"><a href="./notes/08-LAB-RAG-security.md">🔻 seek the rabbit hole — technical notes for Lab 8</a></div></div>
 </body>
